@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Test Login Page</title>
+</head>
+<body>
+<h2>Login Form</h2>
+
+<form id="loginForm">
+    <label for="user">Email:</label>
+    <input type="email" id="user" maxlength="20" /><br><br>
+
+    <label for="pass">Password:</label>
+    <input type="password" id="pass" maxlength="12" /><br><br>
+
+    <button type="button" id="loginBtn">Login</button>
+</form>
+
+<div class="error-msg" style="color: red; display: none;">Invalid login!</div>
+
+<div id="account-info" style="display: none;">
+    <h3>Account Balance</h3>
+    <p id="account-balance">$1234.56</p>
+</div>
+
+<script>
+  document.getElementById("loginBtn").addEventListener("click", function() {
+    const email = document.getElementById("user").value;
+    const password = document.getElementById("pass").value;
+
+    if (email && password && password.length >= 6) {
+      document.querySelector(".error-msg").style.display = "none";
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("account-info").style.display = "block";
+    } else {
+      document.querySelector(".error-msg").style.display = "block";
+    }
+  });
+</script>
+</body>
+</html>
